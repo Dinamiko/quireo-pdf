@@ -1,6 +1,6 @@
 {
-    "name": "dinamiko/dinamiko-pdf",
-    "description": "WordPress PDF Generator",
+    "name": "dinamiko/quireo-pdf",
+    "description": "Client-side PDF generator for WordPress",
     "type": "wordpress-plugin",
     "require": {
         "inpsyde/modularity": "^1.12"
@@ -14,12 +14,12 @@
     "license": "MIT",
     "autoload": {
         "psr-4": {
-            "Dinamiko\\DinamikoPdf\\": "modules/"
+            "Quireo\\QuireoPdf\\": "modules/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Dinamiko\\DinamikoPdf\\Tests\\Unit\\": "tests/unit/"
+            "Quireo\\QuireoPdf\\Tests\\Unit\\": "tests/unit/"
         }
     },
     "config": {

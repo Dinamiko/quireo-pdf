@@ -32,17 +32,17 @@ export const save =
 			} );
 			dispatch( receiveSettings( response[ OPTION ] ) );
 			notices.createSuccessNotice(
-				__( 'Settings saved.', 'dinamiko-pdf' ),
+				__( 'Settings saved.', 'quireo-pdf' ),
 				{
-					id: 'dinamiko-pdf-settings-save',
+					id: 'quireo-pdf-settings-save',
 					type: 'snackbar',
 				}
 			);
 		} catch ( error ) {
 			notices.createErrorNotice(
 				error?.message ||
-					__( 'The settings could not be saved.', 'dinamiko-pdf' ),
-				{ id: 'dinamiko-pdf-settings-save', type: 'snackbar' }
+					__( 'The settings could not be saved.', 'quireo-pdf' ),
+				{ id: 'quireo-pdf-settings-save', type: 'snackbar' }
 			);
 		} finally {
 			dispatch( { type: 'SAVE_FINISH' } );

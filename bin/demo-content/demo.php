@@ -12,7 +12,7 @@
  * leaves out everything that needs a block theme: theme and full-page patterns, synced
  * patterns and the custom template.
  *
- * Every object it creates is tagged with the `_dinamiko_pdf_demo` meta, so `clean` never touches
+ * Every object it creates is tagged with the `_quireo_pdf_demo` meta, so `clean` never touches
  * other content. Options it changes are backed up and restored by `clean`.
  *
  * Block markup lives in `content/*.html`. Placeholders resolved at seed time:
@@ -20,7 +20,7 @@
  * Post URLs are `?p=ID` / `?page_id=ID` links (see link()), so they keep working when the
  * permalink structure changes after seeding.
  *
- * @package Dinamiko\DinamikoPdf
+ * @package Quireo\QuireoPdf
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -32,16 +32,16 @@ if ( ! defined( 'WP_CLI' ) || ! WP_CLI ) {
 /**
  * Creates and removes the demo content.
  */
-final class Dinamiko_Pdf_Demo_Content {
+final class Quireo_Pdf_Demo_Content {
 
-	private const META       = '_dinamiko_pdf_demo';
-	private const BACKUP     = 'dinamiko_pdf_demo_backup';
+	private const META       = '_quireo_pdf_demo';
+	private const BACKUP     = 'quireo_pdf_demo_backup';
 	private const THEMES     = [
 		'block'   => 'twentytwentyfive',
 		'classic' => 'twentytwentyone',
 	];
-	private const CATEGORY   = 'Dinamiko PDF demo';
-	private const TEMPLATE   = 'dinamiko-pdf-demo-landing';
+	private const CATEGORY   = 'Quireo PDF demo';
+	private const TEMPLATE   = 'quireo-pdf-demo-landing';
 	private const FONT       = '/modules/Export/assets/fonts/NotoSans-Bold.ttf';
 	private const POST_TYPES = [ 'post', 'page', 'attachment', 'wp_block', 'wp_template' ];
 
@@ -238,7 +238,7 @@ final class Dinamiko_Pdf_Demo_Content {
 		}
 		$classic = 'classic' === $this->mode;
 
-		$this->backup_options( [ 'dinamiko_pdf_settings', 'show_on_front', 'page_on_front' ] );
+		$this->backup_options( [ 'quireo_pdf_settings', 'show_on_front', 'page_on_front' ] );
 
 		foreach ( self::IMAGES as $key => $image ) {
 			$this->ids['img'][ $key ] = $this->create_image( $key, ...$image );
@@ -292,15 +292,15 @@ final class Dinamiko_Pdf_Demo_Content {
 		$index = $this->insert(
 			[
 				'post_type'    => 'page',
-				'post_title'   => 'Dinamiko PDF demo',
+				'post_title'   => 'Quireo PDF demo',
 				'post_content' => $this->index_content(),
 			]
 		);
 
-		$settings               = get_option( 'dinamiko_pdf_settings', [] );
+		$settings               = get_option( 'quireo_pdf_settings', [] );
 		$settings               = is_array( $settings ) ? $settings : [];
 		$settings['post_types'] = [ 'post', 'page' ];
-		update_option( 'dinamiko_pdf_settings', $settings );
+		update_option( 'quireo_pdf_settings', $settings );
 		update_option( 'show_on_front', 'page' );
 		update_option( 'page_on_front', $index );
 
@@ -348,7 +348,7 @@ final class Dinamiko_Pdf_Demo_Content {
 				'post_type'    => 'wp_template',
 				'post_name'    => self::TEMPLATE,
 				'post_title'   => 'Landing (no header or footer)',
-				'post_excerpt' => 'Dinamiko PDF demo: a custom template that shows only the page content.',
+				'post_excerpt' => 'Quireo PDF demo: a custom template that shows only the page content.',
 				'post_content' => $this->content( 'template-landing.html' ),
 			]
 		);
@@ -397,7 +397,7 @@ final class Dinamiko_Pdf_Demo_Content {
 	 *
 	 * The seeded markup stores URLs, so they must not depend on the permalink structure at seed
 	 * time. WordPress resolves `?p=` / `?page_id=` with any structure, and redirect_canonical()
-	 * forwards them (keeping extra query args such as `dinamiko_pdf_print`) to the current pretty URL.
+	 * forwards them (keeping extra query args such as `quireo_pdf_print`) to the current pretty URL.
 	 *
 	 * @param int $id Post ID.
 	 * @return string URL.
@@ -423,8 +423,8 @@ final class Dinamiko_Pdf_Demo_Content {
 			}
 			$id    = $this->ids['post'][ $key ];
 			$url   = $this->link( $id );
-			$pdf   = add_query_arg( 'dinamiko_pdf_print', '1', $url );
-			$print = add_query_arg( 'dinamiko_pdf_mode', 'print', $pdf );
+			$pdf   = add_query_arg( 'quireo_pdf_print', '1', $url );
+			$print = add_query_arg( 'quireo_pdf_mode', 'print', $pdf );
 			$list  = empty( $extra['block_only'] ) ? 'items_any' : 'items_block';
 
 			$li = '<li><a href="%s">%s</a> (%s): <a href="%s">download PDF</a> · <a href="%s">print dialog</a></li>';
@@ -498,7 +498,7 @@ final class Dinamiko_Pdf_Demo_Content {
 		$data = (string) ob_get_clean();
 		imagedestroy( $img );
 
-		$id = $this->attach( "dinamiko-pdf-demo-{$key}.jpg", $data, $label, 'image/jpeg' );
+		$id = $this->attach( "quireo-pdf-demo-{$key}.jpg", $data, $label, 'image/jpeg' );
 		update_post_meta( $id, '_wp_attachment_image_alt', $label );
 
 		return $id;
@@ -526,7 +526,7 @@ final class Dinamiko_Pdf_Demo_Content {
 			. 'fmt ' . pack( 'VvvVVvv', 16, 1, 1, $rate, $rate * 2, 2, 16 )
 			. 'data' . pack( 'V', $size ) . $pcm;
 
-		return $this->attach( "dinamiko-pdf-demo-{$key}.wav", $data, $label, 'audio/wav' );
+		return $this->attach( "quireo-pdf-demo-{$key}.wav", $data, $label, 'audio/wav' );
 	}
 
 	/**
@@ -567,4 +567,4 @@ final class Dinamiko_Pdf_Demo_Content {
 	}
 }
 
-( new Dinamiko_Pdf_Demo_Content() )->run( (string) ( $args[0] ?? 'seed' ), (string) ( $args[1] ?? 'block' ) );
+( new Quireo_Pdf_Demo_Content() )->run( (string) ( $args[0] ?? 'seed' ), (string) ( $args[1] ?? 'block' ) );

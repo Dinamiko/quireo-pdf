@@ -2,9 +2,9 @@
 
 declare( strict_types=1 );
 
-namespace Dinamiko\DinamikoPdf\Tests\Unit;
+namespace Quireo\QuireoPdf\Tests\Unit;
 
-use Dinamiko\DinamikoPdf\Settings\Geometry;
+use Quireo\QuireoPdf\Settings\Geometry;
 use PHPUnit\Framework\TestCase;
 
 class GeometryTest extends TestCase {

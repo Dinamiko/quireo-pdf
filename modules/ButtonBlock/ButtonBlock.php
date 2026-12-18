@@ -1,24 +1,24 @@
 <?php
 /**
- * "PDF Button" block: the [dinamiko_pdf_button] shortcode as a block.
+ * "PDF Button" block: the [quireo_pdf_button] shortcode as a block.
  *
- * @package Dinamiko\DinamikoPdf
+ * @package Quireo\QuireoPdf
  */
 
 declare( strict_types=1 );
 
-namespace Dinamiko\DinamikoPdf\ButtonBlock;
+namespace Quireo\QuireoPdf\ButtonBlock;
 
-use Dinamiko\DinamikoPdf\Button\Button;
-use Dinamiko\DinamikoPdf\Export\PrintEndpoint;
-use Dinamiko\DinamikoPdf\Settings\Settings;
+use Quireo\QuireoPdf\Button\Button;
+use Quireo\QuireoPdf\Export\PrintEndpoint;
+use Quireo\QuireoPdf\Settings\Settings;
 use Inpsyde\Modularity\Properties\Properties;
 use WP_Block;
 use WP_Block_Type;
 use WP_Post;
 
 /**
- * Registers the dynamic `dinamiko-pdf/button` block and renders it with Button::render().
+ * Registers the dynamic `quireo-pdf/button` block and renders it with Button::render().
  */
 class ButtonBlock {
 
@@ -54,7 +54,7 @@ class ButtonBlock {
 		foreach ( $block_type->editor_script_handles as $handle ) {
 			wp_add_inline_script(
 				$handle,
-				'window.dinamikoPdfBlock = ' . wp_json_encode(
+				'window.quireoPdfBlock = ' . wp_json_encode(
 					[
 						'action' => $settings['button_action'],
 						'label'  => $settings['button_label'],
@@ -62,7 +62,7 @@ class ButtonBlock {
 				) . ';',
 				'before'
 			);
-			wp_set_script_translations( $handle, 'dinamiko-pdf' );
+			wp_set_script_translations( $handle, 'quireo-pdf' );
 		}
 	}
 

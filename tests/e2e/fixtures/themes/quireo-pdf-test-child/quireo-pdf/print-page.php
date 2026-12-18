@@ -2,12 +2,12 @@
 /**
  * E2E fixture: print template for pages.
  *
- * @package Dinamiko\DinamikoPdf
+ * @package Quireo\QuireoPdf
  */
 
 defined( 'ABSPATH' ) || exit;
 
-$dinamiko_pdf_width = sprintf( '--dinamiko-pdf-content-width: %dpx; --dinamiko-pdf-gutter: %dpx', (int) $geometry['content_px'], (int) $geometry['gutter_px'] );
+$quireo_pdf_width = sprintf( '--quireo-pdf-content-width: %dpx; --quireo-pdf-gutter: %dpx', (int) $geometry['content_px'], (int) $geometry['gutter_px'] );
 ?>
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
@@ -17,9 +17,9 @@ $dinamiko_pdf_width = sprintf( '--dinamiko-pdf-content-width: %dpx; --dinamiko-p
 	<?php wp_head(); ?>
 </head>
 <body <?php body_class( $body_classes ); ?>>
-	<p class="dinamiko-pdf-status" role="status" aria-live="polite"></p>
-	<article class="entry-content dinamiko-pdf-article" style="<?php echo esc_attr( $dinamiko_pdf_width ); ?>">
-		<p class="dinamiko-pdf-test-template">print-page.php</p>
+	<p class="quireo-pdf-status" role="status" aria-live="polite"></p>
+	<article class="entry-content quireo-pdf-article" style="<?php echo esc_attr( $quireo_pdf_width ); ?>">
+		<p class="quireo-pdf-test-template">print-page.php</p>
 		<h1><?php echo wp_kses_post( $title ); ?></h1>
 		<?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 	</article>

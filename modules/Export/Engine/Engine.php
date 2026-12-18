@@ -2,16 +2,16 @@
 /**
  * PDF engine contract.
  *
- * @package Dinamiko\DinamikoPdf
+ * @package Quireo\QuireoPdf
  */
 
 declare( strict_types=1 );
 
-namespace Dinamiko\DinamikoPdf\Export\Engine;
+namespace Quireo\QuireoPdf\Export\Engine;
 
 /**
  * An engine turns the print page into a PDF. The plugin ships a browser engine (dompdf.js);
- * other engines (e.g. server-side) can implement the same contract and be swapped in with `dinamiko_pdf_engine`.
+ * other engines (e.g. server-side) can implement the same contract and be swapped in with `quireo_pdf_engine`.
  */
 interface Engine {
 

@@ -1,21 +1,21 @@
 <?php
 /**
- * Plugin Name: Dinamiko PDF
- * Description: WordPress PDF Generator
+ * Plugin Name: Quireo – Client-Side PDF Generator
+ * Description: Client-side PDF generator for WordPress. Adds a "Download PDF" button that turns posts and pages into PDFs in the browser.
  * Version:     0.1.0
  * Author:      Dinamiko
  * License:     MIT
  * License URI: https://opensource.org/licenses/MIT
- * Text Domain: dinamiko-pdf
+ * Text Domain: quireo-pdf
  * Requires at least: 6.8
  * Requires PHP: 8.1
  *
- * @package Dinamiko\DinamikoPdf
+ * @package Quireo\QuireoPdf
  */
 
 declare( strict_types=1 );
 
-namespace Dinamiko\DinamikoPdf;
+namespace Quireo\QuireoPdf;
 
 use Inpsyde\Modularity\Package;
 use Inpsyde\Modularity\Properties\PluginProperties;
@@ -43,7 +43,7 @@ function plugin(): Package {
 		 *
 		 * @param \Inpsyde\Modularity\Module\Module[] $modules Modules.
 		 */
-		$modules = apply_filters( 'dinamiko_pdf_modules', [] );
+		$modules = apply_filters( 'quireo_pdf_modules', [] );
 		foreach ( $modules as $module ) {
 			$package->addModule( $module );
 		}

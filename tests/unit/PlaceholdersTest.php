@@ -2,9 +2,9 @@
 
 declare( strict_types=1 );
 
-namespace Dinamiko\DinamikoPdf\Tests\Unit;
+namespace Quireo\QuireoPdf\Tests\Unit;
 
-use Dinamiko\DinamikoPdf\Export\Placeholders;
+use Quireo\QuireoPdf\Export\Placeholders;
 use PHPUnit\Framework\TestCase;
 
 class PlaceholdersTest extends TestCase {

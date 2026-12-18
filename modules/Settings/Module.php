@@ -2,12 +2,12 @@
 /**
  * Settings module.
  *
- * @package Dinamiko\DinamikoPdf
+ * @package Quireo\QuireoPdf
  */
 
 declare( strict_types=1 );
 
-namespace Dinamiko\DinamikoPdf\Settings;
+namespace Quireo\QuireoPdf\Settings;
 
 use Inpsyde\Modularity\Module\ExecutableModule;
 use Inpsyde\Modularity\Module\ModuleClassNameIdTrait;

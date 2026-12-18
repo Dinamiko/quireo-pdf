@@ -22,8 +22,8 @@ export default function LogoControl( { data, field, onChange } ) {
 	const open = () => {
 		if ( ! frame.current ) {
 			frame.current = window.wp.media( {
-				title: __( 'Select header logo', 'dinamiko-pdf' ),
-				button: { text: __( 'Use as logo', 'dinamiko-pdf' ) },
+				title: __( 'Select header logo', 'quireo-pdf' ),
+				button: { text: __( 'Use as logo', 'quireo-pdf' ) },
 				library: { type: [ 'image/png', 'image/jpeg' ] },
 				multiple: false,
 			} );
@@ -48,27 +48,27 @@ export default function LogoControl( { data, field, onChange } ) {
 	return (
 		<BaseControl
 			__nextHasNoMarginBottom
-			id="dinamiko-pdf-header-logo"
+			id="quireo-pdf-header-logo"
 			label={ field.label }
 			help={ field.description }
-			className="dinamiko-pdf-logo-control"
+			className="quireo-pdf-logo-control"
 		>
 			{ id > 0 && urls[ id ] && (
 				<img
-					className="dinamiko-pdf-logo-control__preview"
+					className="quireo-pdf-logo-control__preview"
 					src={ urls[ id ] }
 					alt=""
 				/>
 			) }
-			<div className="dinamiko-pdf-logo-control__actions">
+			<div className="quireo-pdf-logo-control__actions">
 				<Button
 					variant="secondary"
 					__next40pxDefaultSize
 					onClick={ open }
 				>
 					{ id > 0
-						? __( 'Replace image', 'dinamiko-pdf' )
-						: __( 'Select image', 'dinamiko-pdf' ) }
+						? __( 'Replace image', 'quireo-pdf' )
+						: __( 'Select image', 'quireo-pdf' ) }
 				</Button>
 				{ id > 0 && (
 					<Button
@@ -77,7 +77,7 @@ export default function LogoControl( { data, field, onChange } ) {
 						__next40pxDefaultSize
 						onClick={ () => setId( 0 ) }
 					>
-						{ __( 'Remove', 'dinamiko-pdf' ) }
+						{ __( 'Remove', 'quireo-pdf' ) }
 					</Button>
 				) }
 			</div>

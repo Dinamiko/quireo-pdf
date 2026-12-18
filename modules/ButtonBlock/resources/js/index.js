@@ -1,7 +1,7 @@
 /**
- * Dinamiko PDF — "PDF Button" block (editor).
+ * Quireo PDF — "PDF Button" block (editor).
  *
- * A dynamic block: PHP renders the same markup as the [dinamiko_pdf_button] shortcode.
+ * A dynamic block: PHP renders the same markup as the [quireo_pdf_button] shortcode.
  * The editor shows a button with the theme's button styles and an editable label.
  */
 import { registerBlockType } from '@wordpress/blocks';
@@ -14,16 +14,16 @@ import { PanelBody, SelectControl, TextControl } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 import metadata from '../../block.json';
 
-const settingAction = window.dinamikoPdfBlock?.action || 'download';
-const settingLabel = ( window.dinamikoPdfBlock?.label || '' ).trim();
+const settingAction = window.quireoPdfBlock?.action || 'download';
+const settingLabel = ( window.quireoPdfBlock?.label || '' ).trim();
 
 function defaultLabel( action ) {
 	if ( settingLabel ) {
 		return settingLabel;
 	}
 	return 'view' === ( action || settingAction )
-		? __( 'View PDF', 'dinamiko-pdf' )
-		: __( 'Download PDF', 'dinamiko-pdf' );
+		? __( 'View PDF', 'quireo-pdf' )
+		: __( 'Download PDF', 'quireo-pdf' );
 }
 
 function Edit( { attributes, setAttributes } ) {
@@ -33,14 +33,14 @@ function Edit( { attributes, setAttributes } ) {
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody title={ __( 'Settings', 'dinamiko-pdf' ) }>
+				<PanelBody title={ __( 'Settings', 'quireo-pdf' ) }>
 					<TextControl
 						__next40pxDefaultSize
 						__nextHasNoMarginBottom
-						label={ __( 'Button text', 'dinamiko-pdf' ) }
+						label={ __( 'Button text', 'quireo-pdf' ) }
 						help={ __(
-							'Leave empty to use the text from Settings → Dinamiko PDF.',
-							'dinamiko-pdf'
+							'Leave empty to use the text from Settings → Quireo PDF.',
+							'quireo-pdf'
 						) }
 						placeholder={ defaultLabel( action ) }
 						value={ label }
@@ -51,24 +51,24 @@ function Edit( { attributes, setAttributes } ) {
 					<SelectControl
 						__next40pxDefaultSize
 						__nextHasNoMarginBottom
-						label={ __( 'Button action', 'dinamiko-pdf' ) }
+						label={ __( 'Button action', 'quireo-pdf' ) }
 						value={ action }
 						options={ [
 							{
 								label: __(
 									'Use the plugin setting',
-									'dinamiko-pdf'
+									'quireo-pdf'
 								),
 								value: '',
 							},
 							{
-								label: __( 'Download the PDF', 'dinamiko-pdf' ),
+								label: __( 'Download the PDF', 'quireo-pdf' ),
 								value: 'download',
 							},
 							{
 								label: __(
 									'Open the PDF in a new tab',
-									'dinamiko-pdf'
+									'quireo-pdf'
 								),
 								value: 'view',
 							},
@@ -82,10 +82,10 @@ function Edit( { attributes, setAttributes } ) {
 						__nextHasNoMarginBottom
 						type="number"
 						min={ 0 }
-						label={ __( 'Post ID', 'dinamiko-pdf' ) }
+						label={ __( 'Post ID', 'quireo-pdf' ) }
 						help={ __(
 							'Leave empty to export the current post.',
-							'dinamiko-pdf'
+							'quireo-pdf'
 						) }
 						value={ postId ? String( postId ) : '' }
 						onChange={ ( value ) =>
@@ -101,7 +101,7 @@ function Edit( { attributes, setAttributes } ) {
 					<RichText
 						tagName="span"
 						className="wp-block-button__link wp-element-button"
-						aria-label={ __( 'Button text', 'dinamiko-pdf' ) }
+						aria-label={ __( 'Button text', 'quireo-pdf' ) }
 						placeholder={ defaultLabel( action ) }
 						value={ label }
 						onChange={ ( value ) =>

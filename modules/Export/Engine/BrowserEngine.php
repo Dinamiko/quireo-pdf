@@ -2,12 +2,12 @@
 /**
  * Browser engine: dompdf.js running in the visitor's browser.
  *
- * @package Dinamiko\DinamikoPdf
+ * @package Quireo\QuireoPdf
  */
 
 declare( strict_types=1 );
 
-namespace Dinamiko\DinamikoPdf\Export\Engine;
+namespace Quireo\QuireoPdf\Export\Engine;
 
 use Inpsyde\Modularity\Properties\Properties;
 
@@ -48,13 +48,13 @@ class BrowserEngine implements Engine {
 		if ( is_readable( $base_path . self::VENDOR_DIR . 'dompdf.min.js' ) ) {
 			$version = trim( (string) file_get_contents( $base_path . self::VENDOR_DIR . 'VERSION' ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local file.
 			wp_enqueue_script(
-				'dinamiko-pdf-dompdf',
+				'quireo-pdf-dompdf',
 				$base_url . self::VENDOR_DIR . 'dompdf.min.js',
 				[],
 				'' !== $version ? $version : $this->properties->version(),
 				true
 			);
-			$deps[] = 'dinamiko-pdf-dompdf';
+			$deps[] = 'quireo-pdf-dompdf';
 		}
 
 		$asset_file = $base_path . self::BUILD_DIR . 'index.asset.php';
@@ -64,12 +64,12 @@ class BrowserEngine implements Engine {
 		];
 
 		wp_enqueue_script(
-			'dinamiko-pdf-export',
+			'quireo-pdf-export',
 			$base_url . self::BUILD_DIR . 'index.js',
 			array_merge( $asset['dependencies'], $deps ),
 			$asset['version'],
 			true
 		);
-		wp_add_inline_script( 'dinamiko-pdf-export', 'window.dinamikoPdfConfig = ' . wp_json_encode( $config ) . ';', 'before' );
+		wp_add_inline_script( 'quireo-pdf-export', 'window.quireoPdfConfig = ' . wp_json_encode( $config ) . ';', 'before' );
 	}
 }

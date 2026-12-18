@@ -1,8 +1,8 @@
 <?xml version="1.0"?>
-<ruleset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Dinamiko PDF" xsi:noNamespaceSchemaLocation="vendor/squizlabs/php_codesniffer/phpcs.xsd">
-	<description>Coding standards for the Dinamiko PDF plugin.</description>
+<ruleset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Quireo PDF" xsi:noNamespaceSchemaLocation="vendor/squizlabs/php_codesniffer/phpcs.xsd">
+	<description>Coding standards for the Quireo PDF plugin.</description>
 
-	<file>dinamiko-pdf.php</file>
+	<file>quireo-pdf.php</file>
 	<file>modules</file>
 	<file>tests/unit</file>
 	<file>bin</file>
@@ -46,7 +46,7 @@
 	<rule ref="WordPress.WP.I18n">
 		<properties>
 			<property name="text_domain" type="array">
-				<element value="dinamiko-pdf"/>
+				<element value="quireo-pdf"/>
 			</property>
 		</properties>
 	</rule>
@@ -54,8 +54,8 @@
 	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
 		<properties>
 			<property name="prefixes" type="array">
-				<element value="dinamiko_pdf"/>
-				<element value="Dinamiko\DinamikoPdf"/>
+				<element value="quireo_pdf"/>
+				<element value="Quireo\QuireoPdf"/>
 			</property>
 		</properties>
 	</rule>

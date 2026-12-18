@@ -2,27 +2,27 @@
 /**
  * "Download PDF" button: automatic placement and shortcode.
  *
- * @package Dinamiko\DinamikoPdf
+ * @package Quireo\QuireoPdf
  */
 
 declare( strict_types=1 );
 
-namespace Dinamiko\DinamikoPdf\Button;
+namespace Quireo\QuireoPdf\Button;
 
-use Dinamiko\DinamikoPdf\Export\PrintEndpoint;
-use Dinamiko\DinamikoPdf\Settings\Settings;
+use Quireo\QuireoPdf\Export\PrintEndpoint;
+use Quireo\QuireoPdf\Settings\Settings;
 use Inpsyde\Modularity\Properties\Properties;
 use WP_Post;
 
 /**
- * Adds the button before or after the content of enabled post types and provides [dinamiko_pdf_button].
+ * Adds the button before or after the content of enabled post types and provides [quireo_pdf_button].
  * The "PDF Button" block (ButtonBlock module) renders through render() too.
  */
 class Button {
 
-	public const SHORTCODE = 'dinamiko_pdf_button';
-	public const BLOCK     = 'dinamiko-pdf/button';
-	public const HANDLE    = 'dinamiko-pdf-button';
+	public const SHORTCODE = 'quireo_pdf_button';
+	public const BLOCK     = 'quireo-pdf/button';
+	public const HANDLE    = 'quireo-pdf-button';
 
 	private const BUILD_DIR = 'modules/Button/build/';
 
@@ -59,11 +59,11 @@ class Button {
 		);
 		wp_add_inline_script(
 			self::HANDLE,
-			'window.dinamikoPdfButton = ' . wp_json_encode(
+			'window.quireoPdfButton = ' . wp_json_encode(
 				[
-					'working' => __( 'Preparing PDF…', 'dinamiko-pdf' ),
-					'done'    => __( 'PDF downloaded', 'dinamiko-pdf' ),
-					'failed'  => __( 'Opening print dialog…', 'dinamiko-pdf' ),
+					'working' => __( 'Preparing PDF…', 'quireo-pdf' ),
+					'done'    => __( 'PDF downloaded', 'quireo-pdf' ),
+					'failed'  => __( 'Opening print dialog…', 'quireo-pdf' ),
 				]
 			) . ';',
 			'before'
@@ -72,7 +72,7 @@ class Button {
 		wp_register_style( self::HANDLE, false, [], $this->properties->version() );
 		wp_add_inline_style(
 			self::HANDLE,
-			'.dinamiko-pdf-button-wrap{margin-block:1.5em}.dinamiko-pdf-button{cursor:pointer}.dinamiko-pdf-button[aria-busy="true"]{cursor:progress;opacity:.75}'
+			'.quireo-pdf-button-wrap{margin-block:1.5em}.quireo-pdf-button{cursor:pointer}.quireo-pdf-button[aria-busy="true"]{cursor:progress;opacity:.75}'
 		);
 	}
 
@@ -158,11 +158,11 @@ class Button {
 			$label = trim( (string) $settings['button_label'] );
 		}
 		if ( '' === $label ) {
-			$label = 'view' === $action ? __( 'View PDF', 'dinamiko-pdf' ) : __( 'Download PDF', 'dinamiko-pdf' );
+			$label = 'view' === $action ? __( 'View PDF', 'quireo-pdf' ) : __( 'Download PDF', 'quireo-pdf' );
 		}
 
 		return sprintf(
-			'<div class="dinamiko-pdf-button-wrap wp-block-buttons"><div class="wp-block-button"><button type="button" class="dinamiko-pdf-button wp-block-button__link wp-element-button" data-dinamiko-pdf-url="%1$s" data-dinamiko-pdf-action="%2$s">%3$s</button></div></div>',
+			'<div class="quireo-pdf-button-wrap wp-block-buttons"><div class="wp-block-button"><button type="button" class="quireo-pdf-button wp-block-button__link wp-element-button" data-quireo-pdf-url="%1$s" data-quireo-pdf-action="%2$s">%3$s</button></div></div>',
 			esc_url( $this->print_endpoint->url( $post ) ),
 			esc_attr( $action ),
 			esc_html( $label )

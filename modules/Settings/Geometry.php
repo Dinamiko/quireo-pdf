@@ -2,12 +2,12 @@
 /**
  * Page geometry shared by PHP (CSS width) and JS (dompdf.js options).
  *
- * @package Dinamiko\DinamikoPdf
+ * @package Quireo\QuireoPdf
  */
 
 declare( strict_types=1 );
 
-namespace Dinamiko\DinamikoPdf\Settings;
+namespace Quireo\QuireoPdf\Settings;
 
 /**
  * Converts paper size and margins into the numbers the print page and the exporter need.

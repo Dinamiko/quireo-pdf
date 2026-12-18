@@ -2,15 +2,15 @@
 /**
  * Button module.
  *
- * @package Dinamiko\DinamikoPdf
+ * @package Quireo\QuireoPdf
  */
 
 declare( strict_types=1 );
 
-namespace Dinamiko\DinamikoPdf\Button;
+namespace Quireo\QuireoPdf\Button;
 
-use Dinamiko\DinamikoPdf\Export\PrintEndpoint;
-use Dinamiko\DinamikoPdf\Settings\Settings;
+use Quireo\QuireoPdf\Export\PrintEndpoint;
+use Quireo\QuireoPdf\Settings\Settings;
 use Inpsyde\Modularity\Module\ExecutableModule;
 use Inpsyde\Modularity\Module\ModuleClassNameIdTrait;
 use Inpsyde\Modularity\Module\ServiceModule;

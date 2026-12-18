@@ -1,6 +1,6 @@
 @import "@wordpress/dataviews/build-style/style.css";
 
-.dinamiko-pdf-settings {
+.quireo-pdf-settings {
 	display: flex;
 	flex-direction: column;
 	gap: 16px;
@@ -8,41 +8,41 @@
 	margin-top: 16px;
 }
 
-.dinamiko-pdf-settings__hint {
+.quireo-pdf-settings__hint {
 	margin: 0;
 }
 
-.dinamiko-pdf-checkbox-list {
+.quireo-pdf-checkbox-list {
 	display: flex;
 	flex-direction: column;
 	gap: 8px;
 }
 
-.dinamiko-pdf-logo-control__preview {
+.quireo-pdf-logo-control__preview {
 	display: block;
 	max-height: 60px;
 	width: auto;
 	margin-bottom: 8px;
 }
 
-.dinamiko-pdf-logo-control__actions {
+.quireo-pdf-logo-control__actions {
 	display: flex;
 	gap: 8px;
 }
 
-.dinamiko-pdf-settings__notices {
+.quireo-pdf-settings__notices {
 	position: fixed;
 	bottom: 24px;
 	left: calc(160px + 24px);
 	z-index: 100000;
 }
 
-.folded .dinamiko-pdf-settings__notices {
+.folded .quireo-pdf-settings__notices {
 	left: calc(36px + 24px);
 }
 
 @media (max-width: 782px) {
-	.dinamiko-pdf-settings__notices {
+	.quireo-pdf-settings__notices {
 		left: 16px;
 	}
 }

@@ -1,8 +1,8 @@
 /**
- * Hooks registered by compatibility scripts (added through the `dinamiko_pdf_print_enqueue` action):
+ * Hooks registered by compatibility scripts (added through the `quireo_pdf_print_enqueue` action):
  *
- *     window.dinamikoPdfHooks = window.dinamikoPdfHooks || {};
- *     ( window.dinamikoPdfHooks.beforeExport = window.dinamikoPdfHooks.beforeExport || [] ).push(
+ *     window.quireoPdfHooks = window.quireoPdfHooks || {};
+ *     ( window.quireoPdfHooks.beforeExport = window.quireoPdfHooks.beforeExport || [] ).push(
  *         ( article, helpers ) => { … }
  *     );
  *
@@ -14,7 +14,7 @@
  * @param {Object}  helpers Helpers passed to each hook.
  */
 export async function runHooks( name, root, helpers ) {
-	const hooks = ( window.dinamikoPdfHooks && window.dinamikoPdfHooks[ name ] ) || [];
+	const hooks = ( window.quireoPdfHooks && window.quireoPdfHooks[ name ] ) || [];
 	for ( const hook of hooks ) {
 		try {
 			await Promise.race( [
@@ -25,7 +25,7 @@ export async function runHooks( name, root, helpers ) {
 			] );
 		} catch ( e ) {
 			// eslint-disable-next-line no-console
-			console.warn( '[Dinamiko PDF] ' + name + ' hook failed', e );
+			console.warn( '[Quireo PDF] ' + name + ' hook failed', e );
 		}
 	}
 }

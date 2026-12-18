@@ -2,12 +2,12 @@
 /**
  * Static access to the plugin's PSR-11 container.
  *
- * @package Dinamiko\DinamikoPdf
+ * @package Quireo\QuireoPdf
  */
 
 declare( strict_types=1 );
 
-namespace Dinamiko\DinamikoPdf;
+namespace Quireo\QuireoPdf;
 
 use LogicException;
 use Psr\Container\ContainerInterface;

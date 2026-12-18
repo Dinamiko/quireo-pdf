@@ -2,15 +2,15 @@
 
 declare( strict_types=1 );
 
-namespace Dinamiko\DinamikoPdf\Tests\Unit;
+namespace Quireo\QuireoPdf\Tests\Unit;
 
-use Dinamiko\DinamikoPdf\Settings\Fonts;
+use Quireo\QuireoPdf\Settings\Fonts;
 use PHPUnit\Framework\TestCase;
 
 class FontsTest extends TestCase {
 
 	private function default(): array {
-		return Fonts::bundled( 'https://example.com/wp-content/plugins/dinamiko-pdf/' );
+		return Fonts::bundled( 'https://example.com/wp-content/plugins/quireo-pdf/' );
 	}
 
 	public function test_default_is_kept_when_the_filter_removes_it(): void {

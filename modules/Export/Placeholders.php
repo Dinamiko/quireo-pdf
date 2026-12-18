@@ -2,12 +2,12 @@
 /**
  * Placeholders in header and footer texts.
  *
- * @package Dinamiko\DinamikoPdf
+ * @package Quireo\QuireoPdf
  */
 
 declare( strict_types=1 );
 
-namespace Dinamiko\DinamikoPdf\Export;
+namespace Quireo\QuireoPdf\Export;
 
 /**
  * Replaces the post placeholders ({title}, {site}, {date}, {url}).

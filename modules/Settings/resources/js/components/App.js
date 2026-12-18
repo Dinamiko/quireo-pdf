@@ -23,7 +23,7 @@ function Notices() {
 	const { removeNotice } = useDispatch( noticesStore );
 	return (
 		<SnackbarList
-			className="dinamiko-pdf-settings__notices"
+			className="quireo-pdf-settings__notices"
 			notices={ notices }
 			onRemove={ removeNotice }
 		/>
@@ -62,7 +62,7 @@ function Form( { settings } ) {
 	};
 
 	return (
-		<form className="dinamiko-pdf-settings" onSubmit={ onSubmit }>
+		<form className="quireo-pdf-settings" onSubmit={ onSubmit }>
 			<DataForm
 				data={ settings }
 				fields={ fields }
@@ -79,14 +79,14 @@ function Form( { settings } ) {
 					disabled={ ! hasEdits || ! isValid || isSaving }
 					accessibleWhenDisabled
 				>
-					{ __( 'Save Changes', 'dinamiko-pdf' ) }
+					{ __( 'Save Changes', 'quireo-pdf' ) }
 				</Button>
 			</div>
-			<p className="dinamiko-pdf-settings__hint">
+			<p className="quireo-pdf-settings__hint">
 				{ createInterpolateElement(
 					__(
-						'Use the <code>[dinamiko_pdf_button]</code> shortcode to place the button anywhere, on any post type.',
-						'dinamiko-pdf'
+						'Use the <code>[quireo_pdf_button]</code> shortcode to place the button anywhere, on any post type.',
+						'quireo-pdf'
 					),
 					{ code: <code /> }
 				) }

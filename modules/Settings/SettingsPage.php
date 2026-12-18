@@ -1,13 +1,13 @@
 <?php
 /**
- * Settings → Dinamiko PDF admin page.
+ * Settings → Quireo PDF admin page.
  *
- * @package Dinamiko\DinamikoPdf
+ * @package Quireo\QuireoPdf
  */
 
 declare( strict_types=1 );
 
-namespace Dinamiko\DinamikoPdf\Settings;
+namespace Quireo\QuireoPdf\Settings;
 
 use Inpsyde\Modularity\Properties\Properties;
 
@@ -17,11 +17,11 @@ use Inpsyde\Modularity\Properties\Properties;
  */
 class SettingsPage {
 
-	private const PAGE      = 'dinamiko-pdf';
-	private const HOOK      = 'settings_page_dinamiko-pdf';
-	private const HANDLE    = 'dinamiko-pdf-settings';
+	private const PAGE      = 'quireo-pdf';
+	private const HOOK      = 'settings_page_quireo-pdf';
+	private const HANDLE    = 'quireo-pdf-settings';
 	private const BUILD_DIR = 'modules/Settings/build/';
-	private const ROOT_ID   = 'dinamiko-pdf-settings-root';
+	private const ROOT_ID   = 'quireo-pdf-settings-root';
 
 	/**
 	 * Constructor.
@@ -42,8 +42,8 @@ class SettingsPage {
 	 */
 	public function add_page(): void {
 		add_options_page(
-			__( 'Dinamiko PDF', 'dinamiko-pdf' ),
-			__( 'Dinamiko PDF', 'dinamiko-pdf' ),
+			__( 'Quireo PDF', 'quireo-pdf' ),
+			__( 'Quireo PDF', 'quireo-pdf' ),
 			'manage_options',
 			self::PAGE,
 			[ $this, 'render_page' ]
@@ -129,10 +129,10 @@ class SettingsPage {
 			$asset['version'],
 			[ 'in_footer' => true ]
 		);
-		wp_set_script_translations( self::HANDLE, 'dinamiko-pdf' );
+		wp_set_script_translations( self::HANDLE, 'quireo-pdf' );
 		wp_add_inline_script(
 			self::HANDLE,
-			'window.dinamikoPdfSettings = ' . wp_json_encode( $this->bootstrap() ) . ';',
+			'window.quireoPdfSettings = ' . wp_json_encode( $this->bootstrap() ) . ';',
 			'before'
 		);
 	}

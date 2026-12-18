@@ -1,23 +1,23 @@
 /*
- * Dinamiko PDF — print page styles.
+ * Quireo PDF — print page styles.
  * The browser lays out the article at the PDF content width; dompdf.js then reads that layout.
  */
 
 /* Fonts: @font-face rules and the font-family rules come from PrintEndpoint::font_css(). */
 
 html,
-body.dinamiko-pdf-print {
+body.quireo-pdf-print {
 	margin: 0;
 	padding: 0;
 }
 
-/* White paper by default; the `dinamiko_pdf_keep_theme_background` filter keeps the theme colour. */
-html:has(body.dinamiko-pdf-print:not(.dinamiko-pdf-theme-background)),
-body.dinamiko-pdf-print:not(.dinamiko-pdf-theme-background) {
+/* White paper by default; the `quireo_pdf_keep_theme_background` filter keeps the theme colour. */
+html:has(body.quireo-pdf-print:not(.quireo-pdf-theme-background)),
+body.quireo-pdf-print:not(.quireo-pdf-theme-background) {
 	background: #fff;
 }
 
-body.dinamiko-pdf-print .wp-site-blocks {
+body.quireo-pdf-print .wp-site-blocks {
 	margin: 0;
 	padding: 0;
 }
@@ -26,7 +26,7 @@ body.dinamiko-pdf-print .wp-site-blocks {
  * Fixed width = page width − margins, so line breaks match the PDF page.
  * Typography, colours and spacing are left to the theme.
  */
-.dinamiko-pdf-article {
+.quireo-pdf-article {
 	/* Let constrained/wide blocks fill the page instead of the theme's content size. */
 	--wp--style--global--content-size: 100%;
 	--wp--style--global--wide-size: 100%;
@@ -36,19 +36,19 @@ body.dinamiko-pdf-print .wp-site-blocks {
 	--responsive--alignfull-width: 100%;
 	/* The gutter is part of the page margin; it keeps list markers and overhangs from being clipped. */
 	box-sizing: content-box;
-	width: var(--dinamiko-pdf-content-width, 680px);
+	width: var(--quireo-pdf-content-width, 680px);
 	max-width: none;
 	margin: 0;
-	padding: 0 var(--dinamiko-pdf-gutter, 0px);
+	padding: 0 var(--quireo-pdf-gutter, 0px);
 }
 
 /* Classic theme wrappers (see templates/print.php): keep their styling, drop their page layout. */
-.dinamiko-pdf-article .site,
-.dinamiko-pdf-article .site-content,
-.dinamiko-pdf-article .content-area,
-.dinamiko-pdf-article .site-main,
-.dinamiko-pdf-article .site-main > article,
-.dinamiko-pdf-article .entry-header {
+.quireo-pdf-article .site,
+.quireo-pdf-article .site-content,
+.quireo-pdf-article .content-area,
+.quireo-pdf-article .site-main,
+.quireo-pdf-article .site-main > article,
+.quireo-pdf-article .entry-header {
 	width: auto;
 	max-width: none;
 	margin-left: 0;
@@ -58,13 +58,13 @@ body.dinamiko-pdf-print .wp-site-blocks {
 	float: none;
 }
 
-.dinamiko-pdf-article .site-content,
-.dinamiko-pdf-article .site-main {
+.quireo-pdf-article .site-content,
+.quireo-pdf-article .site-main {
 	padding-top: 0;
 	padding-bottom: 0;
 }
 
-.dinamiko-pdf-article .entry-header {
+.quireo-pdf-article .entry-header {
 	margin-top: 0;
 	border: 0;
 }
@@ -73,16 +73,16 @@ body.dinamiko-pdf-print .wp-site-blocks {
  * No motion: the export reads computed styles once, and in the hidden export iframe transitions
  * never advance (a progress bar would stay at 0).
  */
-.dinamiko-pdf-article *,
-.dinamiko-pdf-article *::before,
-.dinamiko-pdf-article *::after {
+.quireo-pdf-article *,
+.quireo-pdf-article *::before,
+.quireo-pdf-article *::after {
 	transition: none !important;
 }
 
-.dinamiko-pdf-article > .alignwide,
-.dinamiko-pdf-article > .alignfull,
-.dinamiko-pdf-article .entry-content > .alignwide,
-.dinamiko-pdf-article .entry-content > .alignfull {
+.quireo-pdf-article > .alignwide,
+.quireo-pdf-article > .alignfull,
+.quireo-pdf-article .entry-content > .alignwide,
+.quireo-pdf-article .entry-content > .alignfull {
 	width: auto;
 	max-width: 100% !important;
 	margin-left: 0 !important;
@@ -90,22 +90,22 @@ body.dinamiko-pdf-print .wp-site-blocks {
 }
 
 /* Classic themes cap content children at a vw-based width; the article already is the column. */
-.dinamiko-pdf-article .entry-content > *:not(.alignleft):not(.alignright):not(.wp-block-separator) {
+.quireo-pdf-article .entry-content > *:not(.alignleft):not(.alignright):not(.wp-block-separator) {
 	max-width: 100% !important;
 }
 
-.dinamiko-pdf-article .has-global-padding {
+.quireo-pdf-article .has-global-padding {
 	padding-left: 0;
 	padding-right: 0;
 }
 
-.dinamiko-pdf-article > .wp-block-post-title,
-.dinamiko-pdf-article > .dinamiko-pdf-featured-image:first-child {
+.quireo-pdf-article > .wp-block-post-title,
+.quireo-pdf-article > .quireo-pdf-featured-image:first-child {
 	margin-top: 0;
 }
 
 /* Featured image (show_featured_image setting): full content width, between title and content. */
-.dinamiko-pdf-article .dinamiko-pdf-featured-image {
+.quireo-pdf-article .quireo-pdf-featured-image {
 	width: auto;
 	max-width: 100% !important;
 	margin-left: 0;
@@ -113,39 +113,39 @@ body.dinamiko-pdf-print .wp-site-blocks {
 	margin-bottom: 1.5em;
 }
 
-.dinamiko-pdf-article .dinamiko-pdf-featured-image img {
+.quireo-pdf-article .quireo-pdf-featured-image img {
 	display: block;
 	width: 100%;
 	height: auto;
 }
 
-.dinamiko-pdf-article img,
-.dinamiko-pdf-article svg,
-.dinamiko-pdf-article figure {
+.quireo-pdf-article img,
+.quireo-pdf-article svg,
+.quireo-pdf-article figure {
 	max-width: 100%;
 	height: auto;
 }
 
 /* dompdf.js draws list markers as glyphs; circle/square are not in Noto Sans. */
-.dinamiko-pdf-article ul,
-.dinamiko-pdf-article ul ul,
-.dinamiko-pdf-article ul ul ul {
+.quireo-pdf-article ul,
+.quireo-pdf-article ul ul,
+.quireo-pdf-article ul ul ul {
 	list-style-type: disc;
 }
 
-.dinamiko-pdf-article pre {
+.quireo-pdf-article pre {
 	white-space: pre-wrap;
 	word-break: break-word;
 }
 
 /* Set by print-export.js on elements whose hidden pseudo-element has text content. */
-.dinamiko-pdf-no-before::before,
-.dinamiko-pdf-no-after::after {
+.quireo-pdf-no-before::before,
+.quireo-pdf-no-after::after {
 	content: none !important;
 }
 
 /* Text version of iframes/videos/embeds (built by print-export.js). */
-.dinamiko-pdf-embed-placeholder {
+.quireo-pdf-embed-placeholder {
 	display: block;
 	box-sizing: border-box;
 	padding: 12px 16px;
@@ -159,7 +159,7 @@ body.dinamiko-pdf-print .wp-site-blocks {
 	word-break: break-all;
 }
 
-.dinamiko-pdf-embed-placeholder img {
+.quireo-pdf-embed-placeholder img {
 	display: block;
 	width: 100%;
 	margin-bottom: 8px;
@@ -169,7 +169,7 @@ body.dinamiko-pdf-print .wp-site-blocks {
  * Header/footer markup (templates/header.php, footer.php): read by the exporter, never displayed.
  * Not display:none, so computed font sizes and colours are still resolved.
  */
-.dinamiko-pdf-regions {
+.quireo-pdf-regions {
 	position: absolute;
 	left: -10000px;
 	top: 0;
@@ -179,25 +179,25 @@ body.dinamiko-pdf-print .wp-site-blocks {
 	visibility: hidden;
 }
 
-.dinamiko-pdf-regions [data-dinamiko-pdf-slot] {
+.quireo-pdf-regions [data-quireo-pdf-slot] {
 	font-weight: 400;
 	font-style: normal;
-	color: var(--dinamiko-pdf-region-color, #666);
+	color: var(--quireo-pdf-region-color, #666);
 }
 
-.dinamiko-pdf-regions [data-dinamiko-pdf-region="header"] [data-dinamiko-pdf-slot] {
-	font-size: var(--dinamiko-pdf-header-font-size, 16px);
+.quireo-pdf-regions [data-quireo-pdf-region="header"] [data-quireo-pdf-slot] {
+	font-size: var(--quireo-pdf-header-font-size, 16px);
 }
 
-.dinamiko-pdf-regions [data-dinamiko-pdf-region="footer"] [data-dinamiko-pdf-slot] {
-	font-size: var(--dinamiko-pdf-footer-font-size, 10px);
+.quireo-pdf-regions [data-quireo-pdf-region="footer"] [data-quireo-pdf-slot] {
+	font-size: var(--quireo-pdf-footer-font-size, 10px);
 }
 
-.dinamiko-pdf-regions .dinamiko-pdf-region-logo {
+.quireo-pdf-regions .quireo-pdf-region-logo {
 	max-width: none;
 }
 
-.dinamiko-pdf-status {
+.quireo-pdf-status {
 	position: fixed;
 	right: 12px;
 	bottom: 12px;
@@ -210,20 +210,20 @@ body.dinamiko-pdf-print .wp-site-blocks {
 	z-index: 10;
 }
 
-.dinamiko-pdf-status:empty {
+.quireo-pdf-status:empty {
 	display: none;
 }
 
-/* ?dinamiko_pdf_mode=view: the finished PDF replaces the page (see showPdf() in resources/js/index.js). */
-body.dinamiko-pdf-viewing {
+/* ?quireo_pdf_mode=view: the finished PDF replaces the page (see showPdf() in resources/js/index.js). */
+body.quireo-pdf-viewing {
 	overflow: hidden;
 }
 
-body.dinamiko-pdf-viewing > :not(.dinamiko-pdf-viewer):not(.dinamiko-pdf-viewer-toolbar) {
+body.quireo-pdf-viewing > :not(.quireo-pdf-viewer):not(.quireo-pdf-viewer-toolbar) {
 	display: none !important;
 }
 
-.dinamiko-pdf-viewer {
+.quireo-pdf-viewer {
 	position: fixed;
 	inset: 40px 0 0;
 	width: 100%;
@@ -232,7 +232,7 @@ body.dinamiko-pdf-viewing > :not(.dinamiko-pdf-viewer):not(.dinamiko-pdf-viewer-
 	background: #525659;
 }
 
-.dinamiko-pdf-viewer-toolbar {
+.quireo-pdf-viewer-toolbar {
 	position: fixed;
 	inset: 0 0 auto;
 	display: flex;
@@ -245,22 +245,22 @@ body.dinamiko-pdf-viewing > :not(.dinamiko-pdf-viewer):not(.dinamiko-pdf-viewer-
 	font: 13px/1.4 system-ui, sans-serif;
 }
 
-.dinamiko-pdf-viewer-toolbar a {
+.quireo-pdf-viewer-toolbar a {
 	color: #fff;
 	text-decoration: underline;
 }
 
 @media print {
-	.dinamiko-pdf-status {
+	.quireo-pdf-status {
 		display: none !important;
 	}
 
-	.dinamiko-pdf-article {
+	.quireo-pdf-article {
 		width: auto;
 		padding: 0;
 	}
 
-	.dinamiko-pdf-page-break {
+	.quireo-pdf-page-break {
 		break-before: page;
 	}
 }
