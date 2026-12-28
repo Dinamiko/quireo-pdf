@@ -25,7 +25,7 @@ The demo builds a set of posts and pages on the dev site (`http://localhost:8888
 
 Each seed replaces the other one. `npm run demo:clean` removes the demo content and restores the settings and front page. Demo links use `?p=ID` / `?page_id=ID`, so they keep working when you change the permalink structure.
 
-In WordPress Playground (`npm run playground`) the block demo is seeded, and Twenty Twenty-One is installed so you can switch to it.
+In WordPress Playground (`npm run playground`) the block demo is seeded, and Twenty Twenty-One is installed so you can switch to it. The blueprints also install Twenty Twenty-Five, which the block demo needs, because Playground only bundles the current default theme.
 
 ## Manual QA checklist
 
