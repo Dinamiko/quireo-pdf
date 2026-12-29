@@ -16,14 +16,16 @@ Run `npm run build` before the e2e tests if the JS changed, because the tests lo
 
 ## Demo content
 
-The demo builds a set of posts and pages on the dev site (`http://localhost:8888`), with a front page that links to each item, its PDF and its print dialog. There are two versions:
+The demo builds one page on the dev site (`http://localhost:8888`) and sets it as the homepage: a recipe with an image, the ingredients beside a facts table, and the method on its own PDF page. It uses only core blocks, so both versions have the same content:
 
-| Command | Theme | Content |
-| --- | --- | --- |
-| `npm run demo:seed` | Twenty Twenty-Five (block) | Core blocks, classic-editor HTML, shortcodes, theme patterns, a full-page pattern with the "Page No Title" template, synced patterns and a custom block template. |
-| `npm run demo:seed:classic` | Twenty Twenty-One (classic) | Only what a classic site has: core blocks, classic-editor HTML and shortcodes. No patterns or block templates. |
+| Command | Theme |
+| --- | --- |
+| `npm run demo:seed` | Twenty Twenty-Five (block) |
+| `npm run demo:seed:classic` | Twenty Twenty-One (classic) |
 
-Each seed replaces the other one. `npm run demo:clean` removes the demo content and restores the settings and front page. Demo links use `?p=ID` / `?page_id=ID`, so they keep working when you change the permalink structure.
+It also sets the site title ("Quireo Demo") and the plugin settings: header logo and title, footer site name and page numbers.
+
+Each seed replaces the other one. `npm run demo:clean` removes the demo content and restores the site title, settings and front page. It doesn't switch the theme back.
 
 In WordPress Playground (`npm run playground`) the block demo is seeded, and Twenty Twenty-One is installed so you can switch to it. The blueprints also install Twenty Twenty-Five, which the block demo needs, because Playground only bundles the current default theme.
 
@@ -33,30 +35,36 @@ Run it in a real browser (Chrome, Firefox and Safari if possible) on both demos.
 
 ### Block theme demo (`npm run demo:seed`)
 
-- [ ] The front page lists the items in two groups, "Also in the classic demo" and "Block theme demo only", and every link opens.
-- [ ] Every "download PDF" link downloads a PDF named after the post.
-- [ ] The PDFs contain only the content: no site header, navigation or footer, including "Business home" (Page No Title template) and "Event landing" (custom template).
-- [ ] Columns, galleries, cover blocks, tables, quotes and pattern sections look like the page.
-- [ ] "A long-form article with page breaks": each `quireo-pdf-page-break` block starts a new page, with no blank pages.
-- [ ] "Embeds, video and audio": every embed is a link box to the original.
-- [ ] "Typography and languages": Latin, Greek and Cyrillic text renders. Other scripts are expected to be missing (see [limitations](limitations.md)).
-- [ ] "Synced patterns": the contact card and disclaimer are in the PDF.
+- [ ] The homepage is the recipe, and its button downloads `Roasted-tomato-soup.pdf`: 2 pages, with the logo and title in the header, and the site name and page number in the footer.
+- [ ] Page 1 has the title, the image, and the ingredients beside the "At a glance" table. "Method" starts page 2 (`quireo-pdf-page-break`), and there are no blank pages.
+- [ ] The PDF contains only the content: no site header, navigation or footer.
+- [ ] The "Cook's tip" box keeps its background, padding and rounded corners.
 - [ ] Text in the PDF can be selected and searched.
 
 ### Classic theme demo (`npm run demo:seed:classic`)
 
-- [ ] Twenty Twenty-One is active, and the front page lists only the items that work with any theme.
-- [ ] Every PDF downloads. The content uses Twenty Twenty-One's styles (title, links, tables), and the masthead, menu and footer are absent.
-- [ ] "Classic editor content (no blocks)": paragraphs, lists, the captioned image and the table render, and the `quireo-pdf-page-break` heading starts a new page.
+- [ ] Twenty Twenty-One is active, and the homepage is the same recipe.
+- [ ] The PDF uses Twenty Twenty-One's styles (title, headings, table), and the masthead, menu and footer are absent. It has 3 pages because the headings are larger.
+
+### Other content (not in the demo)
+
+Create a post for each of these and export it:
+
+- [ ] Galleries, cover blocks, quotes and theme patterns look like the page.
+- [ ] Synced patterns are in the PDF.
+- [ ] A page with a custom template, such as "Page No Title", exports only its content.
+- [ ] Embeds, video and audio: every embed is a link box to the original.
+- [ ] Latin, Greek and Cyrillic text renders. Other scripts are expected to be missing (see [limitations](limitations.md)).
+- [ ] Classic-editor HTML (no blocks): paragraphs, lists, a captioned image and a table render, and a heading with the `quireo-pdf-page-break` class starts a new page.
 
 ### Button, shortcode and block
 
 - [ ] The "Download PDF" button appears at the end of posts and pages (both are enabled by the demo) and shows progress while it works.
-- [ ] "Shortcode buttons" page: the custom label works, and `id="…"` downloads the other post.
+- [ ] `[quireo_pdf_button label="…" id="…"]` on a page: the custom label works, and `id` downloads the other post.
 - [ ] **Button action → Open the PDF in a new tab**: the button opens a tab that shows the PDF, and its download link saves it with the right name. Allow pop-ups if the browser asks.
 - [ ] `[quireo_pdf_button action="view"]` and `action="download"` override the setting.
 - [ ] With a post type unchecked in **Show button on**, its posts have no automatic button.
-- [ ] "Shortcode buttons" page, **PDF Button block** section: the block's custom label works, and the view block opens the media post in a new tab.
+- [ ] **PDF Button** block on a page: a custom label works, and **Button action** set to view with a **Post ID** opens that post's PDF in a new tab.
 - [ ] In the editor, the **PDF Button** block shows the default label as a placeholder, and the label, **Button action** and **Post ID** settings are saved. A post with the block has no automatic button.
 
 ### Settings
@@ -83,6 +91,6 @@ Run it in a real browser (Chrome, Firefox and Safari if possible) on both demos.
 
 ### Clean-up and logs
 
-- [ ] `npm run demo:clean` removes the demo and restores the front page and settings.
+- [ ] `npm run demo:clean` removes the demo and restores the site title, front page and settings.
 - [ ] `npm run wp-env run cli cat wp-content/debug.log` has no notices, warnings or deprecations from `quireo-pdf`.
 - [ ] No errors in the browser console on posts and on the print page.

@@ -100,8 +100,8 @@ Yes. Drafts and private posts can only be downloaded by people who are allowed t
 
 == Screenshots ==
 
-1. The "Download PDF" button at the end of a blog post.
-2. A block theme page next to its generated PDF: the cover image, colors and layout carry over.
+1. The "Download PDF" button at the end of a recipe.
+2. A recipe page next to its generated PDF: the image, columns and table carry over.
 3. General settings: where the button shows, download or open in a new tab, before or after the content, paper size and margins.
 4. Content settings: post title, featured image, and the PDF and heading fonts.
 5. Header and footer: logo, text slots with placeholders such as page numbers, spacing and color.

@@ -10,7 +10,7 @@ A WordPress plugin that lets visitors download any post, page or custom post typ
 - Falls back to the browser's print dialog when the browser can't create the PDF.
 - Respects drafts, private and password-protected posts, and keeps PDF pages out of search engines.
 
-<!-- SCREENSHOT: docs/images/hero.png. Where: a post and its PDF side by side. Setup: block demo (`npm run demo:seed`), post "Media and layout blocks". Show: the page on the left and the PDF on the right. -->
+<!-- SCREENSHOT: docs/images/hero.png. Where: a page and its PDF side by side. Setup: block demo (`npm run demo:seed`), the recipe homepage. Show: the page on the left and the PDF on the right. -->
 
 ## Documentation
 

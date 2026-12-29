@@ -7,7 +7,7 @@
  *
  * --screenshots needs wp-env running and `pdftoppm` (poppler) on the host. It reseeds the block theme demo first.
  */
-import { execFileSync, execSync } from 'node:child_process';
+import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -78,17 +78,11 @@ async function screenshots() {
 
 	seed( 'demo:seed' );
 
-	// 1. The button at the end of a post, staged in a browser frame.
+	// 1. The button at the end of the demo recipe, staged in a browser frame.
 	await buttonScene();
 
-	// 2. A block theme page (cover, dark sections and photos from a custom template) and its PDF.
-	// The page has no title on screen, so the PDF leaves it out too.
-	const showTitle = setting( 'show_title', false );
-	try {
-		await webToPdf( 'Event landing (custom template)', 'yoursite.com/events/landing/', 'screenshot-2.png' );
-	} finally {
-		setting( 'show_title', showTitle );
-	}
+	// 2. The demo recipe and its PDF.
+	await webToPdf( 'yoursite.com/roasted-tomato-soup/', 'screenshot-2.png' );
 
 	// 3-5. Settings cards.
 	const admin = await browser.newContext( { viewport: { width: 1280, height: 1000 }, deviceScaleFactor: 2 } );
@@ -111,33 +105,22 @@ async function screenshots() {
 }
 
 /**
- * Screenshot 1: the end of a demo post in a browser frame, with the "Download PDF" button highlighted,
+ * Screenshot 1: the end of the demo recipe in a browser frame, with the "Download PDF" button highlighted,
  * a cursor clicking it and the browser's download notice with the real filename and size.
- * Only the post's "Tables" section is kept, so the view shows a table followed by the button.
  */
 async function buttonScene() {
-	// A narrower viewport, scaled up to the 1280px frame, makes the post text larger.
+	// A narrower viewport, scaled up to the 1280px frame, makes the text larger.
 	const context = await browser.newContext( { viewport: { width: 1056, height: 590 }, deviceScaleFactor: 2.5 } );
 	const page = await context.newPage();
-	await page.goto( await demoLink( page, 'Core text blocks' ) );
+	await page.goto( base );
 	const button = page.locator( '.quireo-pdf-button' ).first();
 	await button.evaluate( ( el ) => {
-		// Keep only the "Tables" section and the button: the post then reads as a table followed by the button.
-		const wrap = el.closest( '.quireo-pdf-button-wrap' );
 		// The scene shows the button after the content, whatever the "button_position" setting is.
+		const wrap = el.closest( '.quireo-pdf-button-wrap' );
 		wrap.parentElement.append( wrap );
-		let section = false;
-		for ( const child of wrap.parentElement.children ) {
-			const text = child.textContent.trim();
-			section = ( section || text === 'Tables' ) && text !== 'Buttons, separators and details';
-			if ( child !== wrap && ! section ) {
-				child.style.display = 'none';
-			}
-		}
-		// Start the view just above the "Tables" heading (extra space below lets the page scroll that far).
-		const heading = [ ...wrap.parentElement.children ].find( ( child ) => child.textContent.trim() === 'Tables' );
+		// End the view just below the button (extra space below lets the page scroll that far).
 		document.body.style.paddingBottom = '1000px';
-		window.scrollTo( 0, heading.getBoundingClientRect().top + window.scrollY - 36 );
+		window.scrollTo( 0, el.getBoundingClientRect().bottom + window.scrollY - window.innerHeight + 48 );
 	} );
 	const box = await button.boundingBox();
 	const image = ( await page.screenshot() ).toString( 'base64' );
@@ -171,18 +154,6 @@ async function buttonScene() {
 function seed( script ) {
 	console.log( `Running npm run ${ script }…` );
 	execSync( `npm run ${ script }`, { cwd: root, stdio: 'ignore' } );
-}
-
-/**
- * URL of a demo item, from the demo front page.
- *
- * @param {import('playwright').Page} page  Page.
- * @param {string}                    title Link text.
- * @return {Promise<string>} URL.
- */
-async function demoLink( page, title ) {
-	await page.goto( base );
-	return page.getByRole( 'link', { name: title, exact: true } ).first().getAttribute( 'href' );
 }
 
 /**
@@ -220,35 +191,16 @@ function pdfPages( pdf, count ) {
 }
 
 /**
- * Sets one key of the quireo_pdf_settings option on the dev site and returns its previous value.
- *
- * @param {string} key   Setting key.
- * @param {*}      value New value (JSON-encodable).
- * @return {*} Previous value.
- */
-function setting( key, value ) {
-	const wp = ( ...args ) =>
-		execFileSync( 'npx', [ 'wp-env', 'run', 'cli', 'wp', 'option', ...args, '--format=json' ], {
-			cwd: root,
-			stdio: [ 'ignore', 'pipe', 'ignore' ],
-		} ).toString();
-	const previous = JSON.parse( wp( 'pluck', 'quireo_pdf_settings', key ).trim().split( '\n' ).pop() );
-	wp( 'patch', 'update', 'quireo_pdf_settings', key, JSON.stringify( value ) );
-	return previous;
-}
-
-/**
- * Screenshot 2: a demo item in a browser frame next to its generated PDF
+ * Screenshot 2: the demo homepage in a browser frame next to its generated PDF
  * (bin/wporg-assets/web-to-pdf.html).
  *
- * @param {string} title Demo item title (front page link text).
- * @param {string} url   Address shown in the browser frame.
- * @param {string} file  Output name.
+ * @param {string} url  Address shown in the browser frame.
+ * @param {string} file Output name.
  */
-async function webToPdf( title, url, file ) {
+async function webToPdf( url, file ) {
 	const context = await browser.newContext( { viewport: { width: 820, height: 1000 }, deviceScaleFactor: 2 } );
 	const page = await context.newPage();
-	await page.goto( await demoLink( page, title ) );
+	await page.goto( base );
 	const web = ( await page.screenshot() ).toString( 'base64' );
 	const pdf = await downloadPdf( page, page.locator( '.quireo-pdf-button' ).first() );
 	await context.close();

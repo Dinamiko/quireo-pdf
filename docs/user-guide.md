@@ -10,7 +10,7 @@ Quireo PDF adds a "Download PDF" button to your posts, pages and custom post typ
 
 Requirements: WordPress 6.8 or later, PHP 8.1 or later.
 
-<!-- SCREENSHOT: docs/images/button-on-post.png. Where: front end, demo post "Core text blocks". Setup: Twenty Twenty-Five, default settings, `npm run demo:seed`. Show: the end of the post content with the "Download PDF" button. -->
+<!-- SCREENSHOT: docs/images/button-on-post.png. Where: front end, demo homepage (recipe). Setup: Twenty Twenty-Five, `npm run demo:seed`. Show: the end of the recipe with the "Download PDF" button. -->
 
 ## Settings
 
@@ -122,7 +122,7 @@ Placeholders:
 
 Example: `{site} · {date}` on the left, `Page ${currentPage} of ${totalPages}` on the right.
 
-<!-- SCREENSHOT: docs/images/pdf-header-footer.png. Where: the PDF of demo post "A long-form article with page breaks", page 2. Setup: logo set, header right `{title}`, footer left `{site}`, footer right `Page ${currentPage} / ${totalPages}`. Show: one full PDF page with header and footer visible. -->
+<!-- SCREENSHOT: docs/images/pdf-header-footer.png. Where: the PDF of the demo homepage (recipe), page 2. Setup: `npm run demo:seed`, which sets the logo and the header and footer texts. Show: one full PDF page with header and footer visible. -->
 
 ## The shortcode
 
