@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Quireo – Client-Side PDF Generator
  * Description: Client-side PDF generator for WordPress. Adds a "Download PDF" button that turns posts and pages into PDFs in the browser.
- * Version:     0.1.0
+ * Version:     0.1.1
  * Author:      Dinamiko
  * License:     MIT
  * License URI: https://opensource.org/licenses/MIT

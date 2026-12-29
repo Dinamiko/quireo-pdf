@@ -1,10 +1,10 @@
-=== Quireo – Client-Side PDF Generator ===
+=== Quireo – PDF Generator & Download PDF Button ===
 Contributors: dinamiko
-Tags: pdf, pdf generator, post to pdf, pdf button
+Tags: pdf, pdf generator, post to pdf, pdf button, save as pdf
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.1.0
+Stable tag: 0.1.1
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -27,9 +27,7 @@ The PDF looks like your website, not a plain text dump. Your theme's font sizes,
 
 = Why Quireo PDF =
 
-* **One click for your readers.** The button appears on the content types you choose. No sign-up, no waiting, no pop-ups.
 * **Looks like your site.** Works with block themes and classic themes, and keeps the look of WordPress blocks.
-* **Real, professional PDFs.** Text stays sharp and selectable, so readers can search, copy and highlight it.
 * **Private by design.** The PDF is created right in the reader's browser. No third-party service, no API keys, no account, and your content never leaves your site.
 * **Light on your server.** Your hosting does none of the heavy lifting, so even busy sites stay fast.
 * **Simple settings.** Choose A4 or Letter paper, set the margins, and show or hide the post title and featured image.
@@ -107,6 +105,9 @@ Yes. Drafts and private posts can only be downloaded by people who are allowed t
 5. Header and footer: logo, text slots with placeholders such as page numbers, spacing and color.
 
 == Changelog ==
+
+= 0.1.1 =
+* New demo content for the Live Preview.
 
 = 0.1.0 =
 * First release.
